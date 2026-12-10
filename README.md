@@ -92,6 +92,13 @@ password is changed. Reset requests and confirmations have separate rate limits.
 `SMTP_PASSWORD`, and `MAIL_FROM` in `server/.env` to enable delivery. Production delivery
 requires SMTP and an HTTPS reset URL.
 
+## Time tracking API
+
+Organization members can start and stop timers on tasks, add manual entries, and view task and
+project totals under `/api/v1/organizations/:organizationId`. Authors edit their own entries;
+organization owners and admins can correct any entry. See
+[docs/TIME_TRACKING.md](docs/TIME_TRACKING.md) for endpoints, validation rules, and tests.
+
 ## Running DevFlow with Docker
 
 Docker Compose can run PostgreSQL, the Express API, and the React frontend as a connected stack.

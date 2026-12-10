@@ -20,6 +20,7 @@ model User {
   tasksCreated       Task[]              @relation("TaskCreator")
   tasksAssigned      Task[]              @relation("TaskAssignee")
   passwordResetTokens PasswordResetToken[]
+  timeEntries        TimeEntry[]
 }
 
 model Organization {
@@ -69,6 +70,7 @@ model Task {
   project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
   creator     User      @relation("TaskCreator", fields: [creatorId], references: [id])
   assignee    User?     @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  timeEntries TimeEntry[]
 }
 
 model PasswordResetToken {
@@ -81,4 +83,24 @@ model PasswordResetToken {
   user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, consumedAt, expiresAt])
+}
+
+// Time logged by a user on a task. A running timer has endedAt and durationSeconds
+// set to null. CHECK and no-overlap constraints live in the migration SQL because
+// Prisma cannot express them.
+model TimeEntry {
+  id              String    @id @default(uuid())
+  taskId          String
+  userId          String
+  startedAt       DateTime
+  endedAt         DateTime?
+  durationSeconds Int?
+  note            String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  task            Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([taskId, startedAt])
+  @@index([userId, endedAt])
 }

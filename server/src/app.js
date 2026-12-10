@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import healthRoutes from './routes/health.routes.js';
 import passwordResetRoutes from './routes/password-reset.routes.js';
+import timeEntryRoutes from './routes/time-entry.routes.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
 
@@ -19,6 +20,7 @@ app.get('/', (_req, res) => res.json({ success: true, message: 'Welcome to DevFl
 // Version new API routes under /api/v1 while preserving the legacy health URL.
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', passwordResetRoutes);
+app.use('/api/v1/organizations/:organizationId', timeEntryRoutes);
 app.use('/api/auth', passwordResetRoutes);
 app.use('/api/health', healthRoutes);
 app.use(notFound);
